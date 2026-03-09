@@ -1,0 +1,107 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  darkMode: 'class', // 使用class模式控制深色模式
+  theme: {
+    extend: {
+      // 字体家族
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        heading: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      },
+      // 颜色系统 - 基于设计规范
+      colors: {
+        // 主色调 - 蓝紫色科技渐变
+        'cosmic-black': '#0A0A1A',      // 深空黑 - 背景主色
+        'universe-blue': '#1A1A2E',     // 宇宙蓝 - 背景辅助
+        'midnight-purple': '#2D1B69',   // 暗夜紫 - 按钮、强调色
+        'quantum-purple': '#6C63FF',    // 量子紫 - 主要UI元素
+        'neon-purple': '#8A7CFF',       // 霓虹紫 - 悬停状态、高光
+        'glow-purple': '#A29BFE',       // 光晕紫 - 渐变、发光效果
+
+        // 辅助色
+        'cyber-teal': '#00D4FF',        // 赛博青 - 成功状态、数据可视化
+        'energy-pink': '#FF6B9D',       // 能量粉 - 警告、特殊强调
+        'sun-yellow': '#FFD166',        // 太阳黄 - 通知、次要行动
+        'eco-green': '#06D6A0',         // 生态绿 - 积极反馈、完成状态
+
+        // 中性色
+        'pure-white': '#FFFFFF',        // 纯白 - 主要文字
+        'light-gray': '#E2E8F0',        // 浅灰 - 次要文字
+        'medium-gray': '#94A3B8',       // 中灰 - 禁用状态、边框
+        'dark-gray': '#475569',         // 深灰 - 标签、备注文字
+        'charcoal-gray': '#1E293B',     // 暗灰 - 分隔线、背景层次
+      },
+      // 渐变
+      backgroundImage: {
+        'primary-gradient': 'linear-gradient(135deg, #2D1B69 0%, #6C63FF 50%, #8A7CFF 100%)',
+        'background-gradient': 'radial-gradient(circle at 50% 0%, #1A1A2E 0%, #0A0A1A 100%)',
+        'card-gradient': 'linear-gradient(145deg, rgba(26,26,46,0.8) 0%, rgba(42,31,80,0.6) 100%)',
+      },
+      // 动画
+      animation: {
+        'float': 'float 6s ease-in-out infinite',
+        'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+        'spin-slow': 'spin 8s linear infinite',
+        'bounce-slow': 'bounce 3s infinite',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-20px)' },
+        },
+        'pulse-glow': {
+          '0%, 100%': { opacity: 1, boxShadow: '0 0 20px rgba(108, 99, 255, 0.5)' },
+          '50%': { opacity: 0.8, boxShadow: '0 0 40px rgba(108, 99, 255, 0.8)' },
+        },
+      },
+      // 间距系统 - 基于8px基准单位
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+        '5xl': '128px',
+      },
+      // 圆角
+      borderRadius: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'full': '9999px',
+      },
+      // 阴影
+      boxShadow: {
+        'glow-sm': '0 0 10px rgba(108, 99, 255, 0.3)',
+        'glow-md': '0 0 20px rgba(108, 99, 255, 0.5)',
+        'glow-lg': '0 0 40px rgba(108, 99, 255, 0.8)',
+        'card': '0 10px 30px rgba(0, 0, 0, 0.3)',
+        'card-hover': '0 20px 40px rgba(45, 27, 105, 0.3)',
+      },
+      // 响应式断点
+      screens: {
+        'xs': '375px',
+        'sm': '640px',
+        'md': '768px',
+        'lg': '1024px',
+        'xl': '1280px',
+        '2xl': '1440px',
+        '3xl': '1920px',
+      },
+    },
+  },
+  plugins: [
+    require('@tailwindcss/typography'),
+  ],
+}
